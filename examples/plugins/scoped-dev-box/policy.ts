@@ -130,6 +130,8 @@ export function safeBody(
     !only(b, [
       "projectId",
       "senderThreadId",
+      "parentThreadId",
+      "parentNotifications",
       "providerId",
       "permissionMode",
       "environment",
@@ -140,6 +142,8 @@ export function safeBody(
     ]) ||
     b.projectId !== projectId ||
     b.senderThreadId !== caller ||
+    (b.parentThreadId !== undefined && b.parentThreadId !== caller) ||
+    (b.parentNotifications !== undefined && b.parentNotifications !== "off") ||
     b.origin !== "cli" ||
     b.startedOnBehalfOf != null ||
     b.originKind != null ||
@@ -168,6 +172,8 @@ export function safeBody(
   return {
     projectId,
     senderThreadId: caller,
+    parentThreadId: caller,
+    parentNotifications: "off",
     origin: "cli",
     environment: { type: "reuse", environmentId: env },
     providerId: "codex",

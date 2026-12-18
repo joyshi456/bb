@@ -11,7 +11,7 @@ Install the private copy as a local plugin. Use the machine route http://127.0.0
 ## From a bb agent on Linux
 
 - Read a visible thread by ID with `bb thread output <id>`, `bb thread history <id>`, `bb thread show <id>` or `bb thread log <id> --limit 10`.
-- Create a visible thread with `bb thread spawn --project "$BB_PROJECT_ID" --prompt "Review the changes"`. The bridge pins the workspace to the caller's current environment, the provider to Codex and the permission mode to accept-edits. Only plain text is accepted.
+- Create a visible child thread with `bb thread spawn --project "$BB_PROJECT_ID" --prompt "Review the changes"`. The new session appears beneath the authenticated caller in the sidebar. The optional `--parent-self` flag gives the same result. Choosing another parent is denied. Child completion does not wake the parent. The bridge pins the workspace to the caller's current environment, the provider to Codex and the permission mode to accept-edits. Only plain text is accepted.
 - Open a blank interactive shell with `bb terminal create --thread "$BB_THREAD_ID" --title "Setup"`. The desktop user can open it in the thread's terminal panel. The bridge rejects command arguments, terminal input, terminal history and access to other terminals.
 
 ## Trust boundary

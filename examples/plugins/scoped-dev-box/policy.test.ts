@@ -91,8 +91,17 @@ await test("spawn pins provider, workspace and permissions, with text-only input
   assert.ok(result && "environment" in result);
   assert.deepEqual(result.environment, { type: "reuse", environmentId: env });
   assert.equal(result.permissionMode, "accept-edits");
+  assert.equal(result.parentThreadId, caller);
+  assert.equal(result.parentNotifications, "off");
+  assert.equal(result.visibility, "visible");
+  assert.deepEqual(
+    check({ ...body, parentThreadId: caller, parentNotifications: "off" }),
+    result,
+  );
   for (const extra of [
     { senderThreadId: peer },
+    { parentThreadId: peer },
+    { parentNotifications: "auto" },
     { projectId: "other" },
     { permissionMode: "full" },
     { environment: { type: "reuse", environmentId: "other" } },
